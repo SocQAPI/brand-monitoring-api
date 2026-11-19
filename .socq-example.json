@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "templateVersion": "2.0.0",
+  "kind": "platform",
+  "platform": "brand-monitoring",
+  "endpointCount": 2,
+  "endpoints": [
+    "brand-monitoring/mentions",
+    "brand-monitoring/sentiment"
+  ],
+  "landingPage": "https://socq.ai/apis/brand-monitoring",
+  "docsPage": "https://docs.socq.ai/api-manual/brand-monitoring/overview",
+  "generatedFrom": "SocQAPI/socq-example-template"
+}

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "platform": "brand-monitoring",
+  "platformName": "Brand Monitoring",
+  "baseUrl": "https://api.socq.ai",
+  "creditUsd": 0.005,
+  "endpoints": [
+    {
+      "publicId": "brand-monitoring/mentions",
+      "name": "Brand Mentions API",
+      "description": "Collect web pages that mention a brand with sentiment and emotion scores, author, date, site type and authority.",
+      "method": "POST",
+      "path": "/v1/brand-monitoring/mentions",
+      "payload": "payloads/mentions.json",
+      "launchedAt": "2026-11-17",
+      "price": "10 credits ($0.05) per call + 0.02 credits ($0.0001) per result",
+      "billing": {
+        "baseCredits": 10,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 0.02,
+        "estimateResultCount": 100,
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/brand-monitoring/mentions",
+      "landingUrl": "https://socq.ai/apis/brand-monitoring/mentions",
+      "required": [
+        "query"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "callback_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "content_type": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "blogs",
+              "ecommerce",
+              "message-boards",
+              "news",
+              "organization"
+            ],
+            "description": "Kind of site to take mentions from: news, blogs, message-boards, ecommerce or organization."
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Brand, product or topic to look for. Wrap a phrase in double quotes to match it exactly."
+          },
+          "results_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 100
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "description": "Provide a brand, product or topic in query. Each row is one web page that mentions it, with the page's sentiment and emotion scores, author, date, site type and authority. results_limit defaults to 100 and accepts integers from 1 to 1000."
+      }
+    },
+    {
+      "publicId": "brand-monitoring/sentiment",
+      "name": "Brand Sentiment Analysis API",
+      "description": "Split the web pages that mention a brand into positive, negative and neutral and by emotion, with leading sites and countries.",
+      "method": "POST",
+      "path": "/v1/brand-monitoring/sentiment",
+      "payload": "payloads/sentiment.json",
+      "launchedAt": "2026-11-17",
+      "price": "10 credits ($0.05) per call",
+      "billing": {
+        "baseCredits": 10,
+        "mode": "fixed"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/brand-monitoring/sentiment",
+      "landingUrl": "https://socq.ai/apis/brand-monitoring/sentiment",
+      "required": [
+        "query"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "callback_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Brand, product or topic to look for. Wrap a phrase in double quotes to match it exactly."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "description": "Provide a brand, product or topic in query. The result is one row splitting the web pages that mention it by sentiment (positive, negative, neutral) and by emotion, with the leading sites and countries for each."
+      }
+    }
+  ]
+}
